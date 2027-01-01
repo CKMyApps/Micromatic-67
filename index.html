@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202020"><meta name="description" content="Micromatic 67 — a retro internet radio by CK My Apps."><title>Micromatic 67</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script src="engine.js" defer></script><script src="app.js" defer></script></head>
+<body><main class="radio" aria-label="Micromatic 67">
+<section class="face"><header><h1>MICROMATIC 67</h1><small>CKMYAPPS</small></header>
+<div class="station-panel"><button id="stationName" class="station-name" aria-label="Current station" aria-live="polite">—</button><div id="stationStatus" class="status" role="status">OFF</div><a id="officialLink" class="official" target="_blank" rel="noopener noreferrer" hidden>Open official player ↗</a></div>
+<div class="index-dot" aria-hidden="true"></div>
+<div class="dial-area"><div class="grille" aria-hidden="true"></div><button id="dial" class="dial" type="button" aria-label="Tune radio; turn or use arrow keys"><img src="dial.png" id="dialImage" alt="" draggable="false"></button></div>
+<div class="dial-note" data-t="virtual">VIRTUAL TUNING SCALE</div></section>
+<footer class="control-strip"><button id="power" class="power" aria-pressed="false"><span class="switch"><i></i></span><span>ON/OFF</span></button><button class="gear" id="settingsOpen" aria-label="Settings" title="Settings">⚙</button></footer>
+</main>
+<audio id="audio" preload="none"></audio>
+<dialog id="settings" aria-labelledby="settingsTitle"><header><h2 id="settingsTitle" data-t="settings">SETTINGS</h2><button id="closeSettings" aria-label="Close">×</button></header><nav id="menu"><button data-panel="countries"><span data-t="countries">COUNTRY</span><strong id="countryValue">All</strong><i>›</i></button><button data-panel="favorites"><span data-t="favorites">FAVORITES</span><strong>★</strong><i>›</i></button><button data-panel="languages"><span data-t="language">LANGUAGE</span><strong id="languageValue">English</strong><i>›</i></button><button data-panel="guide"><span data-t="guide">HOW TO USE</span><i>›</i></button><button data-panel="donate"><span data-t="donate">DONATE VIA PAYPAL</span><i>›</i></button><button data-panel="credits"><span data-t="credits">CREDITS</span><i>›</i></button></nav>
+<section id="subPanel" hidden><button id="back" class="back" data-t="back">‹ Back</button><div id="subContent"></div></section><p class="dialog-brand">CKMYAPPS</p></dialog>
+</body></html>

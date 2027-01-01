@@ -1,2 +1,30 @@
-# Micromatic-67
-Micromatic 67 brings the charm of a classic 1967 pocket radio to your browser. Explore radio stations from around the world using a rotating tuning dial, save your favorites, and enjoy a vintage-inspired design. Available in English and Greek, with PWA support. Free, with no ads or subscriptions.
+# Micromatic 67 v0.2
+Created by Christos A. Kazantzoglou — CK My Apps.
+https://ckmyapps.substack.com
+
+## Start
+Unzip this folder. Open index.html for a local preview, or upload all app files together to a static HTTPS host (such as a GitHub Pages repository). The PWA installs after the first successful online load. It caches only the app shell; live radio requires Internet. No accounts, ad scripts, music assets, recordings, streaming proxy, or subscriptions.
+
+## Controls / Χειριστήρια
+- Rotate the large metal disc (touch/mouse), use arrow keys with the disc focused, or mouse wheel to tune. The dial markings are virtual positions, not actual AM frequencies. Select another country or station under Settings; touch the station name to view the station list.
+- ON/OFF initiates or stops authorized direct audio playback. When a preset is link-only, the display offers its official player. External-tab playback is not controlled by this app. Use the device's physical volume controls.
+- The gear includes country, favorites, English/Greek, help, optional PayPal donation and credits. Country → Manage Stations lets you add/remove your own station, with an official HTTPS player URL and/or authorized direct HTTPS audio stream. The app saves settings and favorites locally.
+- Περιστρέψτε τον δίσκο με το δάχτυλο (ή χρησιμοποιήστε τα βέλη). Οι ενδείξεις είναι εικονικές, όχι πραγματικές συχνότητες. Το ON/OFF αρχίζει ή σταματά την απευθείας ακρόαση· όταν υπάρχει μόνο επίσημη σελίδα, εμφανίζει σύνδεσμο προς αυτήν. Για ένταση χρησιμοποιήστε τα φυσικά πλήκτρα. Το γρανάζι περιέχει χώρα, αγαπημένα, γλώσσα, οδηγίες, δωρεά και συντελεστές. Προσθέστε εξουσιοδοτημένες ροές μέσω Χώρα → Διαχείριση σταθμών.
+
+## Preset sources
+- franceinfo (news/talk): https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-brands — broadcaster-published direct stream example.
+- Deutschlandradio Dokumente und Debatten (public affairs): https://www.deutschlandradio.de/dokumente-und-debatten-102.html — broadcaster-published web radio/player URL. Programming changes with schedule.
+- ERTNEWS Radio (official player): https://www.ertecho.gr/radio/ertnewsradio/player/
+- BBC (official radio directory): https://www.bbc.com/audio/stations
+- CGTN Radio (official player): https://radio.cgtn.com/CGTNRadioLive
+- ABC NewsRadio (official player): https://www.abc.net.au/listen/live/news
+
+The app does not supply/mirror broadcasters' content, record audio, bypass restrictions, or preload station audio. Stream availability, rights, browser support and geographic restrictions can change. In-app playback must be tested on the target iPhone and network. Do not use streams without permission. Only a user's explicit ON action or tuning while already ON begins a direct connection. No public radio audio was fetched during testing.
+
+## PWA and analytics
+Manual PWA display: Safari Share → Add to Home Screen. Requires hosting over HTTPS. Manifest contains 192/512 px icons; AppIcon-1024.png is the separate artwork using the same reference-derived dial as the app. Service worker caches only exact local assets; no external audio, payment, personal data or analytics requests. One Cloudflare Web Analytics beacon on ckmyapps.github.io only (existing CK My Apps token); no beacon on local preview. 
+## Tests
+Run `node test.js` (no dependencies). Engine and simulated DOM tests cover wrapping, favorites, country filter, station management, power and fallback handling. Real iOS/browser playback and PWA installation not yet verified. No hosting changes were made.
+
+## v0.2
+The circular tuning disc now uses a transparent asset closely based on the supplied original Micromatic photograph. The 1024, 512 and 192 px icons are generated from that exact same dial asset; the artwork has no title or separate radio housing. The markings are decorative; streaming still uses station presets, not RF tuning.
