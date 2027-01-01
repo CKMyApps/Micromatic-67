@@ -1,4 +1,4 @@
-# Micromatic 67 v0.3
+# Micromatic 67 v0.4
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -14,7 +14,8 @@ Unzip this folder. Open index.html for a local preview, or upload all app files 
 ## Preset sources
 - franceinfo (news/talk): https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-brands — broadcaster-published direct stream example.
 - Deutschlandradio Dokumente und Debatten (public affairs): https://www.deutschlandradio.de/dokumente-und-debatten-102.html — broadcaster-published web radio/player URL. Programming changes with schedule.
-- ERTNEWS Radio (official player): https://www.ertecho.gr/radio/ertnewsradio/player/
+- ERTNEWS Radio: direct news stream address exposed in the official player's public HTML (https://www.ertecho.gr/radio/ertnewsradio/player/); the station also lists a personal-player option through an owner-verified directory. No broadcast media is downloaded or rehosted by CK My Apps.
+- ΣΚΑΪ 100.3 and Αθήνα 9.84: official player pages https://www.skairadio.gr/ and https://athina984.gr/live/ (external links).
 - BBC (official radio directory): https://www.bbc.com/audio/stations
 - CGTN Radio (official player): https://radio.cgtn.com/CGTNRadioLive
 - ABC NewsRadio (official player): https://www.abc.net.au/listen/live/news
@@ -31,3 +32,8 @@ The circular tuning disc now uses a transparent asset closely based on the suppl
 
 ## v0.3
 Removed the station name, playback status, external-player link and virtual-scale caption from the main radio face. The power LED remains. Settings now has a dedicated Links panel below Country, with the current station, player links, and custom-station management. Dial Sensitivity (Low by default, Normal, High) is saved locally and reduces accidental tuning. The original dial and matching app icon are unchanged.
+
+## v0.4
+Country selection now shows an explicit station list with the current station and playback status, a Listen/Retry button for direct streams, and a separate official-player link for external-only stations. Direct stations activate when selected; when powered on, tuning cycles through direct streams if available. Link-only stations remain available in the country list and Links panel; pressing ON in a link-only country opens the listening panel instead of appearing to play silently. On playback failure, the listening panel offers retry and the official player. Added three news/talk stations with broadcaster-published internet radio URLs: WPR News (https://www.wpr.org/ways-to-listen), Iowa Public Radio News (https://www.iowapublicradio.org/listening-digitally), and WXXI News (https://www.wxxi.org/troubleshooting/). Sources are documented here, not in Credits. No new broadcast media was downloaded. Availability depends on the listener's location and network.
+
+Greece now includes the ERTNEWS direct news-stream link from the broadcaster's official public player, plus official links for SKAI and Athens 9.84. In-app listening depends on the listener's connection and geographic availability; no protected audio was fetched during development.
