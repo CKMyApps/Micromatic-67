@@ -52,3 +52,5 @@ html[data-theme="dark"] .setting-row .order-arrow{background:#333b43;color:#a3cd
  .control-strip{padding:3px 2cqw 0}
  .control-strip .gear{width:44px;height:44px;font-size:26px!important}
 }
+
+.setting-row .edit-station{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;padding:0;border:1px solid #6f879d;border-radius:6px;background:#e7edf2;color:#225486}.setting-row .edit-station:hover{background:#d8e7f2}html[data-theme="dark"] .setting-row .edit-station{background:#2b3d4c;color:#a7d2fc;border-color:#627d97}

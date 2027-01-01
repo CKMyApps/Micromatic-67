@@ -1,4 +1,4 @@
-# Micromatic 67 v0.7
+# Micromatic 67 v0.8
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -20,3 +20,6 @@ The Links list now has a visible trash-can button next to each saved station. De
 
 ## v0.7
 Added System, Light and Night appearance modes. Removed Favorites from the menu and station rows. The portrait layout now uses the dynamic screen height and safe-area insets, with the radio controls aligned to the bottom and the tuning disc kept circular. Theme and station order are saved locally.
+
+## v0.8
+Added an optional, locally generated mechanical dial click. Sound is enabled by default and can be switched off in Settings → Dial Sound. No external sound assets or music are used. Edit saved stations using the pencil icon; edits preserve the station ID and its order. A changed active audio URL is reconnected only when the listener saves the edit.
