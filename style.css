@@ -5,3 +5,7 @@ dialog{color-scheme:light;width:min(94vw,420px);max-height:88dvh;overflow:auto;b
 .station-info{display:grid;gap:5px;padding:10px 12px;background:#ffffff52;border:1px solid #999;border-radius:8px}.station-info .subheading{margin:0}.station-info p{margin:0}.station-info .action{margin-top:4px}
 
 .station-kind{display:block;font-size:11px;color:#234f80;margin-top:3px;font-weight:normal}
+
+.setting-row .select-station{min-width:0;overflow-wrap:anywhere}.setting-row .delete-station{color:#8a2020;background:#f0e5e1;border:1px solid #a46d65;border-radius:6px;font-size:12px;font-weight:bold;width:42px;height:42px;padding:0;display:grid;place-items:center;flex-shrink:0}.setting-row .delete-station:hover{background:#f7d7d1}.setting-row .delete-station:active{background:#e3b8ae}
+
+.reorder-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}.setting-row .order-arrow{min-width:40px;min-height:40px;border:1px solid #777;border-radius:6px;background:#e9e9e5;color:#224e7d;font-size:23px;line-height:1}.setting-row .order-arrow:disabled{opacity:.25;cursor:default}

@@ -17,6 +17,7 @@ step(n){if(!this.list.length)return null;const idx=((this.index+n)%this.list.len
 select(id){let s=this.stations.find(s=>s.id===id);if(!s)return null;this.state.current=s.id;this.angle=-30*(this.index%12);return s}
 favorite(id){if(!this.stations.some(s=>s.id===id))return false;const idx=this.state.favorites.indexOf(id);if(idx>=0){this.state.favorites.splice(idx,1);return false}this.state.favorites.push(id);return true}
 add(s){const valid=cleanStation(s);if(!valid)throw Error('Invalid station');if(this.state.custom.some(x=>x.id===valid.id))throw Error('Duplicate ID');if(this.state.custom.length>=120)throw Error('Limit');this.state.custom.push(valid);if(!this.state.current)this.select(valid.id);return valid}
+move(id,delta){if(delta!==1&&delta!==-1)return false;const i=this.state.custom.findIndex(s=>s.id===id),j=i+delta;if(i<0||j<0||j>=this.state.custom.length)return false;[this.state.custom[i],this.state.custom[j]]=[this.state.custom[j],this.state.custom[i]];this.angle=-30*(this.index%12);return true}
 remove(id){let before=this.state.custom.length;this.state.custom=this.state.custom.filter(s=>s.id!==id);this.state=restore(this.state);this.angle=-30*(this.index%12);return before!==this.state.custom.length}
 }
 const api={FREQUENCIES,SENSITIVITY,dragSteps,Radio,restore,httpsURL,cleanStation};
