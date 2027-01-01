@@ -1,4 +1,4 @@
-# Micromatic 67 v0.8
+# Micromatic 67 v0.9
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -23,3 +23,6 @@ Added System, Light and Night appearance modes. Removed Favorites from the menu 
 
 ## v0.8
 Added an optional, locally generated mechanical dial click. Sound is enabled by default and can be switched off in Settings → Dial Sound. No external sound assets or music are used. Edit saved stations using the pencil icon; edits preserve the station ID and its order. A changed active audio URL is reconnected only when the listener saves the edit.
+
+## v0.9
+The Edit station screen now displays position and up/down arrows, in addition to the separate Station Order screen. Moving a station saves the new order without losing unsaved name or URL edits or restarting current audio. The mechanical dial click is louder while in-app audio plays, using a separate Web Audio effect without modifying the station volume or fetching audio. The effect resumes on interaction if Safari interrupts its audio context.
