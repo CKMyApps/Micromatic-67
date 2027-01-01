@@ -1,4 +1,4 @@
-# Micromatic 67 v0.11
+# Micromatic 67 v0.12
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -32,3 +32,6 @@ The tuning dial and power switch no longer open settings or Links automatically,
 
 ## v0.11
 A Donations button on the radio face opens the existing optional PayPal donation screen with its QR code; the Settings entry remains available. Opening it does not change playback or saved stations.
+
+## v0.12
+The same optional launch support screen used by Executive 72 appears when opening the app: Donate via PayPal or Skip. The radio face again contains only ON/OFF and Settings. Settings retains its optional PayPal donation screen with QR code. No payment is required.

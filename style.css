@@ -55,8 +55,14 @@ html[data-theme="dark"] .setting-row .order-arrow{background:#333b43;color:#a3cd
 
 .setting-row .edit-station{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;padding:0;border:1px solid #6f879d;border-radius:6px;background:#e7edf2;color:#225486}.setting-row .edit-station:hover{background:#d8e7f2}html[data-theme="dark"] .setting-row .edit-station{background:#2b3d4c;color:#a7d2fc;border-color:#627d97}
 
-/* Small optional donation control, independent of tuning and playback. */
-.control-strip{gap:5px}.control-strip .gear{flex:none}.control-strip .power{flex:none}
-.control-strip .donations{min-height:44px;flex:0 1 auto;max-width:100%;padding:6px 8px;border:1px solid #555;border-radius:7px;color:#eee;background:linear-gradient(#363636,#222);font-size:clamp(10px,2.8cqw,12px);letter-spacing:.025em;white-space:nowrap}
-.control-strip .donations:active{filter:brightness(1.2)}
-@container (max-width:290px){.control-strip{gap:3px;padding-inline:2px}.control-strip .power{padding:3px;gap:4px;font-size:10px}.control-strip .switch{width:44px;height:26px}.control-strip .switch i{width:21px;height:21px}.control-strip .power[aria-pressed=true] .switch i{transform:translateX(17px)}.control-strip .gear{width:44px;height:44px;font-size:26px!important}.control-strip .donations{padding:4px;font-size:9px}}
+
+/* Shared CK My Apps optional launch support screen, as in Executive 72. */
+#support{background:#111c2f;color:#fff;border:1px solid #45546d;width:min(90vw,465px);border-radius:24px;padding:28px 28px 30px;text-align:center;box-shadow:none;max-height:90dvh;overflow:auto}
+#support::backdrop{background:#111725bb;backdrop-filter:blur(6px)}
+#support h2{font-size:clamp(20px,5vw,25px);line-height:1.22;margin:0 0 19px}
+#support p{font-size:clamp(15px,4.4vw,19px);line-height:1.5;color:#cdd8e8;margin:0 0 24px}
+#support a,#support button{display:block;width:100%;padding:15px 12px;min-height:48px;border:0;border-radius:13px;font:600 17px Arial,sans-serif;text-decoration:none;cursor:pointer}
+#support a{background:#ffd160;color:#111c2f;margin-bottom:12px}
+#support button{background:#24354f;color:#fff}
+#support a:focus-visible,#support button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:360px){#support{padding:22px 19px}}
