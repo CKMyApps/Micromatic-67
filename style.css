@@ -9,3 +9,46 @@ dialog{color-scheme:light;width:min(94vw,420px);max-height:88dvh;overflow:auto;b
 .setting-row .select-station{min-width:0;overflow-wrap:anywhere}.setting-row .delete-station{color:#8a2020;background:#f0e5e1;border:1px solid #a46d65;border-radius:6px;font-size:12px;font-weight:bold;width:42px;height:42px;padding:0;display:grid;place-items:center;flex-shrink:0}.setting-row .delete-station:hover{background:#f7d7d1}.setting-row .delete-station:active{background:#e3b8ae}
 
 .reorder-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}.setting-row .order-arrow{min-width:40px;min-height:40px;border:1px solid #777;border-radius:6px;background:#e9e9e5;color:#224e7d;font-size:23px;line-height:1}.setting-row .order-arrow:disabled{opacity:.25;cursor:default}
+
+/* Themes affect the radio housing, page, and settings. The dial artwork is unchanged. */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#dededb;color:#171716}
+html[data-theme="light"] .radio{background:linear-gradient(125deg,#555,#171717 40%,#272727 70%,#111)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#202020;color:#f2f1e9}
+html[data-theme="dark"] .radio{background:linear-gradient(125deg,#333,#131313 45%,#202020 76%,#101010)}
+html[data-theme="dark"] .face{color:#eee; background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,#00000011 1px 2px),linear-gradient(110deg,#555651,#333430 44%,#484945 68%,#30312e);border-color:#666761;box-shadow:inset 0 1px 1px #8d8e85}
+html[data-theme="dark"] .grille{background:radial-gradient(circle,#080808 0 31%,#73736c 32% 34%,transparent 36%) 0 0/6.7cqw 6.7cqw}
+html[data-theme="dark"] dialog{color-scheme:dark;background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,#00000008 1px 2px),linear-gradient(115deg,#30312f,#41423f 50%,#272826);color:#f4f3ed;border-color:#666}
+html[data-theme="dark"] dialog header button,html[data-theme="dark"] nav button,html[data-theme="dark"] .setting-row,html[data-theme="dark"] .action,html[data-theme="dark"] .back{background:linear-gradient(#50514e,#363734);color:#f4f3ed;border-color:#6e6e68;box-shadow:0 2px 1px #1119}
+html[data-theme="dark"] nav button strong,html[data-theme="dark"] .setting-row button,html[data-theme="dark"] a,html[data-theme="dark"] .subheading,html[data-theme="dark"] .station-kind{color:#9dc9f6}
+html[data-theme="dark"] .setting-row .select-station{color:#f4f3ed}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#2a2b28;color:#f0f0ea;border-color:#777}
+html[data-theme="dark"] .station-info{background:#17181970;border-color:#696a65}
+html[data-theme="dark"] .hint{color:#c6c7c1}
+html[data-theme="dark"] .error{color:#ffb4aa}
+html[data-theme="dark"] .setting-row .delete-station{background:#4b2928;color:#ffc1b9;border-color:#925c55}
+html[data-theme="dark"] .setting-row .order-arrow{background:#333b43;color:#a3cdf6;border-color:#637588}
+/* Mobile portrait: fill the visible viewport rather than floating a fixed-height radio in the center. */
+@media (max-width:600px) and (orientation:portrait){
+ html{height:100%}
+ body{display:flex;justify-content:center;align-items:stretch;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden}
+ .radio{display:flex;flex-direction:column;width:100%;max-width:none;min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:8px;border:0;border-radius:0;box-shadow:none;align-self:stretch}
+ .face{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:clamp(10px,3.5vw,20px) 4cqw;gap:8px;min-height:0;border-radius:18px 18px 11px 11px}
+ .face header{width:100%;flex-shrink:0}
+ .index-dot{width:7cqw;height:7cqw;max-width:30px;max-height:30px;margin:0;flex:none}
+ .dial-area{width:100%;max-width:min(100%,max(120px,calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));aspect-ratio:1;flex:none;margin:0 auto;isolation:isolate}
+ .dial{width:99%;aspect-ratio:1}
+ .grille{inset:50% 0 -1%;background-size:6.7cqw 6.7cqw}
+ .control-strip{flex:none;min-height:62px;padding:8px 9px 2px}
+ .control-strip .gear{width:54px;height:54px;font-size:34px!important}
+ dialog{width:min(96vw,420px);max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px));overflow:auto}
+}
+@media (max-height:500px) and (orientation:landscape){
+ body{padding:6px 12px;align-items:center}
+ .radio{width:min(100%,440px,calc(100dvh * .63));padding:6px}
+ .face{padding:3cqw 4cqw 3cqw}
+ .index-dot{margin:1cqw auto;width:5cqw;height:5cqw}
+ .control-strip{padding:3px 2cqw 0}
+ .control-strip .gear{width:44px;height:44px;font-size:26px!important}
+}

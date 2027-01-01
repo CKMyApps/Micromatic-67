@@ -1,4 +1,4 @@
-const CACHE='ck-micromatic67-v06';
+const CACHE='ck-micromatic67-v07';
 const ASSETS=['./','./index.html','./app.js','./style.css','./engine.js','./dial.png','./icon-192.png','./icon-512.png','./manifest.webmanifest','./credits-logo.png','./paypal-qr.jpg'];
 const allowed=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
