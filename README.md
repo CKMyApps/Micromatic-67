@@ -1,4 +1,4 @@
-# Micromatic 67 v0.9
+# Micromatic 67 v0.10
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -6,7 +6,7 @@ Micromatic 67 is a personal internet radio with a rotating retro dial.
 
 ## Controls / Χειριστήρια
 - Settings → Links: add a station name and an authorized direct HTTPS audio stream and/or its official HTTPS player page. Direct streaming plays in the application; a page-only link opens the official player separately.
-- No preset stations and no country selector. The dial cycles through only the stations the listener has saved, in their saved order. ON/OFF starts/stops in-app listening; external players must be stopped separately. If the list is empty, the controls open Links. Adjust dial sensitivity and theme in Settings. Use your device's volume controls.
+- No preset stations and no country selector. The dial cycles through only the stations the listener has saved, in their saved order. ON/OFF starts/stops in-app listening; external players must be stopped separately. If the list is empty, the dial turns without selecting a station; open Links manually through Settings. Adjust dial sensitivity and theme in Settings. Use your device's volume controls.
 - Ρυθμίσεις → Σύνδεσμοι: προσθέστε τους σταθμούς σας με όνομα και εξουσιοδοτημένη απευθείας ροή HTTPS ή σύνδεσμο επίσημου player. Δεν υπάρχουν έτοιμοι σταθμοί ούτε επιλογή χώρας. Ο δίσκος συντονίζεται μόνο στους δικούς σας αποθηκευμένους σταθμούς. Χρησιμοποιήστε τα πλήκτρα έντασης της συσκευής.
 - Previous custom stations and language/sensitivity preferences are retained. The favorites feature has been removed. Old built-in station IDs and the country filter are discarded.
 
@@ -26,3 +26,6 @@ Added an optional, locally generated mechanical dial click. Sound is enabled by 
 
 ## v0.9
 The Edit station screen now displays position and up/down arrows, in addition to the separate Station Order screen. Moving a station saves the new order without losing unsaved name or URL edits or restarting current audio. The mechanical dial click is louder while in-app audio plays, using a separate Web Audio effect without modifying the station volume or fetching audio. The effect resumes on interaction if Safari interrupts its audio context.
+
+## v0.10
+The tuning dial and power switch no longer open settings or Links automatically, even when the station list is empty, a station has only a player page, or a stream fails. Retry playback and open official player pages manually from Settings → Links. All saved stations and preferences are preserved.
