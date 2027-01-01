@@ -1,5 +1,7 @@
 (function(root){
 'use strict';
+const SENSITIVITY={low:{degrees:60,threshold:30,wheel:100,cooldown:150},normal:{degrees:40,threshold:18,wheel:65,cooldown:90},high:{degrees:30,threshold:10,wheel:30,cooldown:40}};
+function dragSteps(sum,mode='low'){const s=SENSITIVITY[mode]||SENSITIVITY.low;return Math.abs(sum)<s.threshold?0:(-Math.sign(sum)*Math.max(1,Math.round(Math.abs(sum)/s.degrees)))}
 const FREQUENCIES=[550,650,750,850,950,1050,1150,1250,1350,1450,1550,1650];
 const PRESETS=[
 {id:'fr-info',name:'franceinfo',country:'FR',stream:'https://icecast.radiofrance.fr/franceinfo-midfi.mp3?id=openapi',page:'https://www.radiofrance.fr/franceinfo',source:'https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-brands'},
@@ -11,7 +13,7 @@ const PRESETS=[
 ];
 function httpsURL(s){if(typeof s!=='string'||!s.trim())return '';try{const u=new URL(s.trim());return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
 function cleanStation(s){if(!s||typeof s!=='object')return null;const name=String(s.name||'').trim().slice(0,85),country=String(s.country||'OTHER').toUpperCase().slice(0,10),stream=httpsURL(s.stream),page=httpsURL(s.page);if(!name||(!stream&&!page)||!/^custom-[a-z0-9-]+$/i.test(s.id||''))return null;return{id:s.id,name,country,stream,page,custom:true}}
-function restore(s={}){let custom=Array.isArray(s.custom)?s.custom.map(cleanStation).filter(Boolean).slice(0,120):[];const seen=new Set();custom=custom.filter(x=>!seen.has(x.id)&&seen.add(x.id));const stations=[...PRESETS,...custom];let country=typeof s.country==='string'&&stations.some(x=>x.country===s.country)?s.country:'ALL';let allowed=stations.filter(x=>country==='ALL'||x.country===country);let current=allowed.some(x=>x.id===s.current)?s.current:allowed[0]?.id||null;const favorites=Array.isArray(s.favorites)?[...new Set(s.favorites.filter(id=>stations.some(x=>x.id===id)))]:[];return{lang:s.lang==='el'?'el':'en',country,current,custom,favorites}}
+function restore(s={}){let custom=Array.isArray(s.custom)?s.custom.map(cleanStation).filter(Boolean).slice(0,120):[];const seen=new Set();custom=custom.filter(x=>!seen.has(x.id)&&seen.add(x.id));const stations=[...PRESETS,...custom];let country=typeof s.country==='string'&&stations.some(x=>x.country===s.country)?s.country:'ALL';let allowed=stations.filter(x=>country==='ALL'||x.country===country);let current=allowed.some(x=>x.id===s.current)?s.current:allowed[0]?.id||null;const favorites=Array.isArray(s.favorites)?[...new Set(s.favorites.filter(id=>stations.some(x=>x.id===id)))]:[];return{lang:s.lang==='el'?'el':'en',sensitivity:Object.hasOwn(SENSITIVITY,s.sensitivity)?s.sensitivity:'low',country,current,custom,favorites}}
 class Radio{
 constructor(s){this.state=restore(s);this.power=false;this.angle=0}
 get stations(){return [...PRESETS,...this.state.custom]}
@@ -26,6 +28,6 @@ favorite(id){if(!this.stations.some(s=>s.id===id))return false;const idx=this.st
 add(s){const valid=cleanStation(s);if(!valid)throw Error('Invalid station');if(this.state.custom.some(x=>x.id===valid.id))throw Error('Duplicate ID');if(this.state.custom.length>=120)throw Error('Limit');this.state.custom.push(valid);return valid}
 remove(id){let before=this.state.custom.length;this.state.custom=this.state.custom.filter(s=>s.id!==id);this.state=restore(this.state);this.angle=-30*(this.index%12);return before!==this.state.custom.length}
 }
-const api={PRESETS,FREQUENCIES,Radio,restore,httpsURL,cleanStation};
+const api={PRESETS,FREQUENCIES,SENSITIVITY,dragSteps,Radio,restore,httpsURL,cleanStation};
 if(typeof module!=='undefined')module.exports=api;else root.RadioEngine=api;
 })(globalThis)

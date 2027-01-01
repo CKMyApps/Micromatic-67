@@ -8,13 +8,21 @@ class El{
  constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.attributes={};this.style={setProperty:(k,v)=>this.attributes[k]=v};this.classList={toggle:(k,v)=>this.attributes[k]=v,add:k=>this.attributes[k]=true,remove:k=>delete this.attributes[k]};this.handlers={};this.value='';this.open=false;this.hidden=false;this.paused=true}
  setAttribute(k,v){this.attributes[k]=v}removeAttribute(k){delete this.attributes[k];if(k==='src')this.src=''}append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}addEventListener(k,f){(this.handlers[k]??=[]).push(f)}emit(k,event={}){for(let f of this.handlers[k]||[])f(event)}showModal(){this.open=true}close(){this.open=false}pause(){this.paused=true}load(){}play(){this.paused=false;return Promise.resolve()}remove(){this.removed=true}setPointerCapture(){}getBoundingClientRect(){return{left:0,top:0,width:100,height:100}}
 }
-let ids={};for(const match of fs.readFileSync('index.html','utf8').matchAll(/id="([^"]+)"/g))ids[match[1]]=new El();
-const doc={getElementById:id=>ids[id],querySelectorAll:()=>[],querySelector:()=>new El(),documentElement:new El(),createElement:tag=>new El(tag),body:new El(),head:new El()};
+const allEls=[];const create=tag=>{const e=new El(tag);allEls.push(e);return e};let ids={};for(const match of fs.readFileSync('index.html','utf8').matchAll(/id="([^"]+)"/g))ids[match[1]]=create('div');
+const sub=ids.subContent;
+const find=(node,id)=>node.id===id?node:node.children.map(c=>find(c,id)).find(Boolean);
+const flatten=node=>[node,...node.children.flatMap(flatten)];
+const doc={getElementById:id=>ids[id]||find(sub,id),querySelectorAll:()=>[],querySelector:()=>new El(),documentElement:new El(),createElement:create,body:new El(),head:new El()};
 const db={};const context={window:{RadioEngine:E,addEventListener(){}},document:doc,navigator:{language:'en-US',onLine:true},localStorage:{getItem:k=>db[k],setItem:(k,v)=>db[k]=v},location:{protocol:'file:',hostname:''},Intl,URL,console,setTimeout:()=>0,clearTimeout:()=>{},Math,Date};
 vm.createContext(context);vm.runInContext(fs.readFileSync('app.js','utf8'),context);
-assert.equal(ids.stationName.textContent,'franceinfo');assert.equal(ids.stationStatus.textContent,'OFF');
-ids.power.onclick();const audio=doc.body.children.at(-1);assert.equal(audio.tagName,'AUDIO');assert.match(audio.src,/franceinfo/);audio.emit('playing');assert.equal(ids.stationStatus.textContent,'ON AIR');
-ids.dial.emit('keydown',{key:'ArrowRight',preventDefault(){}});assert.equal(ids.stationName.textContent,'Dokumente und Debatten');assert(audio.removed);const second=doc.body.children.at(-1);second.emit('error');assert.equal(ids.stationStatus.textContent,'STREAM UNAVAILABLE');assert.equal(ids.officialLink.hidden,false);
-ids.dial.emit('keydown',{key:'ArrowRight',preventDefault(){}});assert.equal(ids.stationName.textContent,'ERTNEWS Radio');assert.equal(ids.stationStatus.textContent,'OFFICIAL PLAYER');assert.equal(ids.officialLink.hidden,false);assert.match(ids.officialLink.href,/ertecho/);
-ids.power.onclick();assert.equal(ids.officialLink.hidden,true);assert.equal(ids.stationStatus.textContent,'OFF');ids.settingsOpen.onclick();assert(ids.settings.open);ids.closeSettings.onclick();assert(!ids.settings.open);
-console.log('PASS: simulated DOM entry, power on/off, user-triggered audio, station change releases prior player, unavailable stream fallback, official link, settings open/close; no real network audio fetched');
+const run=code=>vm.runInContext(code,context);
+assert(!ids.stationName&&!ids.stationStatus&&!ids.officialLink);assert.equal(ids.powerLight.attributes['aria-label'],'OFF');
+assert.equal(run('radio.state.sensitivity'),'low');assert.equal(E.dragSteps(20,'low'),0);assert.equal(E.dragSteps(20,'high'),-1);assert.equal(E.dragSteps(-90,'low'),2);assert.equal(E.dragSteps(90,'low'),-2);
+ids.power.onclick();const audio=doc.body.children.at(-1);assert.equal(audio.tagName,'AUDIO');assert.match(audio.src,/franceinfo/);audio.emit('playing');assert.equal(ids.powerLight.attributes['aria-label'],'ON');
+ids.dial.emit('keydown',{key:'ArrowRight',preventDefault(){}});assert.equal(run('radio.current.name'),'Dokumente und Debatten');assert(audio.removed);const second=doc.body.children.at(-1);second.emit('error');assert.equal(run('status'),'failed');
+ids.dial.emit('keydown',{key:'ArrowRight',preventDefault(){}});assert.equal(run('radio.current.name'),'ERTNEWS Radio');assert.equal(run('status'),'linkOnly');
+ids.settingsOpen.onclick();assert(ids.settings.open);run("panel('links')");assert(flatten(sub).some(x=>x.href?.includes('ertecho')));
+const form=flatten(sub).find(x=>x.tagName==='FORM');const fields=flatten(form).filter(x=>['INPUT','SELECT'].includes(x.tagName));fields[0].value='Custom station';fields[1].value='GR';fields[3].value='https://example.invalid/player';form.onsubmit({preventDefault(){}});assert(run("radio.stations.some(x=>x.name==='Custom station')"));assert(flatten(sub).some(x=>x.href==='https://example.invalid/player'));
+run("panel('sensitivity')");const high=flatten(sub).find(x=>x.tagName==='BUTTON'&&x.textContent==='High');high.onclick();assert.equal(run('radio.state.sensitivity'),'high');assert.equal(JSON.parse(Object.values(db)[0]).sensitivity,'high');assert.equal(new E.Radio(JSON.parse(Object.values(db)[0])).state.sensitivity,'high');
+ids.closeSettings.onclick();assert(!ids.settings.open);ids.power.onclick();assert.equal(ids.powerLight.attributes['aria-label'],'OFF');
+console.log('PASS: clean face, power lamp, direct audio mocks, external links, custom station form, sensitivity and persistence; no audio network fetched');

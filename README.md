@@ -1,4 +1,4 @@
-# Micromatic 67 v0.2
+# Micromatic 67 v0.3
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -6,10 +6,10 @@ https://ckmyapps.substack.com
 Unzip this folder. Open index.html for a local preview, or upload all app files together to a static HTTPS host (such as a GitHub Pages repository). The PWA installs after the first successful online load. It caches only the app shell; live radio requires Internet. No accounts, ad scripts, music assets, recordings, streaming proxy, or subscriptions.
 
 ## Controls / Χειριστήρια
-- Rotate the large metal disc (touch/mouse), use arrow keys with the disc focused, or mouse wheel to tune. The dial markings are virtual positions, not actual AM frequencies. Select another country or station under Settings; touch the station name to view the station list.
-- ON/OFF initiates or stops authorized direct audio playback. When a preset is link-only, the display offers its official player. External-tab playback is not controlled by this app. Use the device's physical volume controls.
-- The gear includes country, favorites, English/Greek, help, optional PayPal donation and credits. Country → Manage Stations lets you add/remove your own station, with an official HTTPS player URL and/or authorized direct HTTPS audio stream. The app saves settings and favorites locally.
-- Περιστρέψτε τον δίσκο με το δάχτυλο (ή χρησιμοποιήστε τα βέλη). Οι ενδείξεις είναι εικονικές, όχι πραγματικές συχνότητες. Το ON/OFF αρχίζει ή σταματά την απευθείας ακρόαση· όταν υπάρχει μόνο επίσημη σελίδα, εμφανίζει σύνδεσμο προς αυτήν. Για ένταση χρησιμοποιήστε τα φυσικά πλήκτρα. Το γρανάζι περιέχει χώρα, αγαπημένα, γλώσσα, οδηγίες, δωρεά και συντελεστές. Προσθέστε εξουσιοδοτημένες ροές μέσω Χώρα → Διαχείριση σταθμών.
+- Rotate the large metal disc (touch/mouse), use arrow keys with the disc focused, or mouse wheel to tune. The dial markings are virtual positions, not actual AM frequencies. Select another country or station under Settings → Links; adjust Dial Sensitivity (Low, Normal or High). The power lamp is the only status indicator on the radio face.
+- ON/OFF initiates or stops authorized direct audio playback. When a preset is link-only, Settings → Links offers its official player. External-tab playback is not controlled by this app. Use the device's physical volume controls.
+- The gear includes country, links, favorites, English/Greek, dial sensitivity, help, optional PayPal donation and credits. Settings → Links lets you add/remove your own station, with an official HTTPS player URL and/or authorized direct HTTPS audio stream. The app saves settings and favorites locally.
+- Περιστρέψτε τον δίσκο με το δάχτυλο (ή χρησιμοποιήστε τα βέλη). Οι ενδείξεις είναι εικονικές, όχι πραγματικές συχνότητες. Το ON/OFF αρχίζει ή σταματά την απευθείας ακρόαση· όταν υπάρχει μόνο επίσημη σελίδα, θα βρείτε τον σύνδεσμο στις Ρυθμίσεις → Σύνδεσμοι. Για ένταση χρησιμοποιήστε τα φυσικά πλήκτρα. Το γρανάζι περιέχει χώρα, συνδέσμους, αγαπημένα, γλώσσα, ευαισθησία δίσκου, οδηγίες, δωρεά και συντελεστές. Προσθέστε εξουσιοδοτημένες ροές μέσω Ρυθμίσεις → Σύνδεσμοι.
 
 ## Preset sources
 - franceinfo (news/talk): https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-brands — broadcaster-published direct stream example.
@@ -28,3 +28,6 @@ Run `node test.js` (no dependencies). Engine and simulated DOM tests cover wrapp
 
 ## v0.2
 The circular tuning disc now uses a transparent asset closely based on the supplied original Micromatic photograph. The 1024, 512 and 192 px icons are generated from that exact same dial asset; the artwork has no title or separate radio housing. The markings are decorative; streaming still uses station presets, not RF tuning.
+
+## v0.3
+Removed the station name, playback status, external-player link and virtual-scale caption from the main radio face. The power LED remains. Settings now has a dedicated Links panel below Country, with the current station, player links, and custom-station management. Dial Sensitivity (Low by default, Normal, High) is saved locally and reduces accidental tuning. The original dial and matching app icon are unchanged.
