@@ -1,4 +1,4 @@
-# Micromatic 67 v0.10
+# Micromatic 67 v0.11
 Created by Christos A. Kazantzoglou — CK My Apps.
 https://ckmyapps.substack.com
 
@@ -29,3 +29,6 @@ The Edit station screen now displays position and up/down arrows, in addition to
 
 ## v0.10
 The tuning dial and power switch no longer open settings or Links automatically, even when the station list is empty, a station has only a player page, or a stream fails. Retry playback and open official player pages manually from Settings → Links. All saved stations and preferences are preserved.
+
+## v0.11
+A Donations button on the radio face opens the existing optional PayPal donation screen with its QR code; the Settings entry remains available. Opening it does not change playback or saved stations.
